@@ -2,7 +2,7 @@
 title: Twelve minutes of amnesia
 description: I went looking for a faster inference engine. The model was the bigger win, and the slowest thing on the machine turned out to be forgetting.
 pubDate: 2026-12-13
-draft: true
+draft: false
 tags: [homelab, llm]
 ---
 
