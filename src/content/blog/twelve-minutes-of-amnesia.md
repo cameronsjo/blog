@@ -70,4 +70,4 @@ We tried the advice from the internet, too. The recommended sampling settings di
 
 So: test at the size you actually use, and watch the sessions next to the one you're fixing. And when something is exactly as slow the second time as it was the first, go look at the cache before you go shopping for an engine.
 
-There's still a patch out there that might make Inkling 2.6 times faster at reading. Nobody has reviewed it yet. That one can wait for a weekend.
+One more thing. There's [an open llama.cpp patch](https://github.com/ggml-org/llama.cpp/pull/32808) that gives Inkling a faster path on Mac GPUs, and I had it built while this post was still a draft. That 13-minute read now takes three and a half, and the writing is five times faster. No maintainer has reviewed it yet, so it isn't what I'm running day to day. I'm tempted.
