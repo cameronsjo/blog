@@ -10,7 +10,7 @@ import { withBase } from '../utils';
   <div class="sploot-note sploot-host reveal" style="--i: 0">
     <Sploot pose="sniff" />
   </div>
-  <h1 class="hero reveal" style="--i: 1">Page not found</h1>
+  <h1 class="page-title t-display reveal" style="--i: 1">Page not found</h1>
   <p class="lost reveal" style="--i: 2">
     No page lives at this address. It may have moved, or the link may have a typo.
   </p>
@@ -22,7 +22,7 @@ import { withBase } from '../utils';
 
 <style>
   .lost {
-    margin: calc(-1 * var(--s-xl)) 0 var(--s-xl);
+    margin: calc(-1 * var(--s-md)) 0 var(--s-xl);
     color: var(--fg);
   }
   .lost__ways {
@@ -31,8 +31,7 @@ import { withBase } from '../utils';
     gap: var(--s-lg);
     padding-top: var(--s-md);
     border-top: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: var(--t-label-md-size);
+    font-size: var(--t-body-md-size);
   }
   .lost__ways a {
     color: var(--accent);

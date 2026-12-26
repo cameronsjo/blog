@@ -36,11 +36,11 @@ const count = posts.length;
   <p class="reveal" style="--i: 0; color: var(--fg-secondary)">
     <a href={withBase('tags/')} style="color: var(--accent)">Tags</a> /
   </p>
-  <h1 class="hero reveal" style="--i: 1">#{tag}</h1>
+  <h1 class="page-title t-display reveal" style="--i: 1">#{tag}</h1>
   <ol class="entries reveal" style="--i: 2" role="list">
-    {posts.map((post, i) => (
+    {posts.map((post) => (
       <li>
-        <PostCard post={post} index={i} />
+        <PostCard post={post} />
       </li>
     ))}
   </ol>

@@ -1,17 +1,10 @@
 ---
-// The brand top-rule — a gold → purple hairline pinned to the viewport top
-// (Cameron's signature pairing). On posts it doubles as a reading-progress bar
-// that fills as the article scrolls past; everywhere else it stays a full,
-// static rule. The page marks what counts as "the read" with
-// [data-progress-target].
-interface Props {
-  progress?: boolean;
-}
-
-const { progress = false } = Astro.props;
+// The reading-progress line on posts: a thin gold line across the top of the
+// window that fills as the article scrolls past. The page marks what counts as
+// "the read" with [data-progress-target].
 ---
 
-<div class="topline" data-progress={progress ? '' : undefined} aria-hidden="true">
+<div class="topline" aria-hidden="true">
   <span class="topline__fill"></span>
 </div>
 
@@ -47,7 +40,7 @@ const { progress = false } = Astro.props;
   }
 
   document.addEventListener('astro:page-load', () => {
-    fill = document.querySelector<HTMLElement>('.topline[data-progress] .topline__fill');
+    fill = document.querySelector<HTMLElement>('.topline__fill');
     article = fill ? document.querySelector<HTMLElement>('[data-progress-target]') : null;
     update();
   });
@@ -56,32 +49,20 @@ const { progress = false } = Astro.props;
 </script>
 
 <style>
-  /* The fill is clipped, not scaled, so the gradient stays pinned to the
-     viewport: early in a post you see gold, and purple arrives at the end. */
   .topline {
     position: fixed;
     inset: 0 0 auto 0;
     z-index: var(--z-raised);
     height: 2px;
+    background: var(--border);
     pointer-events: none;
   }
   .topline__fill {
+    --progress: 0;
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--brand-purple));
-    clip-path: inset(0 calc((1 - var(--progress, 1)) * 100%) 0 0);
-  }
-  .topline[data-progress] {
-    height: 3px;
-    background: var(--border);
-  }
-  .topline[data-progress] .topline__fill {
-    --progress: 0;
-    /* A soft purple bloom under the filled run; negative vertical insets keep
-       the clip from cutting it off. */
-    box-shadow: 0 0 var(--s-sm) color-mix(in oklch, var(--brand-purple) 55%, transparent);
-    clip-path: inset(
-      calc(-1 * var(--s-sm)) calc((1 - var(--progress)) * 100%) calc(-1 * var(--s-sm)) 0
-    );
+    background: var(--accent);
+    transform: scaleX(var(--progress));
+    transform-origin: left;
   }
 </style>

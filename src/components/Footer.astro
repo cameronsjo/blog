@@ -27,4 +27,21 @@ const year = new Date().getFullYear();
     addresses per <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
     >GitHub's privacy statement</a>.
   </p>
+  {/* theme.js fills this with Dark, Light and Auto. Without JavaScript it
+      stays empty and takes no space. */}
+  <div class="theme-switch" data-theme-switch></div>
 </footer>
+
+<style>
+  .theme-switch {
+    margin-top: var(--s-lg);
+  }
+  .theme-switch:empty {
+    display: none;
+  }
+  /* Artificer sets these words in Recursive, a 105 KB font that no post needs
+     for anything else. The footer's own face keeps posts light. */
+  .theme-switch > :global(.theme-switch__mode) {
+    font-family: var(--font-body);
+  }
+</style>

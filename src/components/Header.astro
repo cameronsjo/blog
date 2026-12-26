@@ -12,7 +12,7 @@ const nav = [
 
 {/* Non-sticky on purpose: a reading site's header scrolls away with the page
     (cameronsjo/artificer-design-system#131 → the editorial .masthead). The one
-    piece of chrome that stays put is the 3px top rule in ReadingProgress. */}
+    piece of chrome that stays put is a post's reading-progress line. */}
 <header class="site-header">
   <a
     href={withBase('')}
@@ -32,15 +32,6 @@ const nav = [
         );
       })
     }
-    {/* Canonical Artificer toggle, the same one the root site uses:
-        @cameronsjo/artificer/theme.js injects the glyph and runs the
-        dark → light → auto cycle. */}
-    <button
-      type="button"
-      class="theme-toggle theme-toggle--inline"
-      data-theme-toggle
-      aria-label="Toggle theme"
-    ></button>
   </nav>
 </header>
 
@@ -55,8 +46,8 @@ const nav = [
   }
 
   /* ── Nav — the masthead treatment (artificer-editorial's .masthead__nav,
-     which this site doesn't import): secondary ink, fg on hover, accent + a
-     2px underline band on the current page so "you are here" never rides on
+     which this site doesn't import): secondary ink, fg on hover, and a gold
+     line under the current page so "you are here" never rides on
      color alone. ──────────────────────────────────────────────────────────── */
   .site-nav {
     display: flex;
@@ -76,7 +67,7 @@ const nav = [
     }
   }
   .site-nav a[aria-current='page'] {
-    color: var(--accent);
+    color: var(--fg);
     box-shadow: inset 0 -2px 0 var(--accent);
   }
   /* 44px nav targets on touch (a11y #8). */
@@ -92,18 +83,6 @@ const nav = [
   @media (max-width: 480px) {
     .site-nav {
       gap: var(--s-md);
-    }
-  }
-  /* Keep the canonical glyph toggle usable on narrow phones. */
-  @media (max-width: 400px) {
-    .site-header,
-    .site-nav {
-      gap: var(--s-sm);
-    }
-    .theme-toggle {
-      justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
     }
   }
 </style>
