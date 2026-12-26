@@ -15,10 +15,11 @@
 // Extra marks ride their own text layers, stacked on the same grid cell,
 // because one character cell holds one color:
 //   helmet  a fishbowl over the head whose base rings the neck (space)
-//   scarf   `stand` only, in --brand-purple; shown December–February, when the
-//           pre-paint script in BaseLayout sets <html data-season="winter">
-//   z z     `sleep`;  scent dots  `sniff`
-import { POSES, SCARF, toGlyphs, type Pose } from '../lib/sploot';
+//   scarf      `stand` and `stargaze`, in --brand-purple; shown December–February,
+//              when the pre-paint script in BaseLayout sets <html data-season="winter">
+//   telescope  `stargaze`, in --fg-secondary, like the helmet
+//   z z        `sleep`;  scent dots  `sniff`
+import { POSES, SCARF, STARGAZE_SCARF, TELESCOPE, toGlyphs, type Pose } from '../lib/sploot';
 
 interface Props {
   class?: string;
@@ -31,16 +32,20 @@ interface Props {
 
 const { class: className, pose = 'stand', helmet = false, decorative = false } = Astro.props;
 
-const OVERLAYS: Partial<Record<Pose, { cls: string; rows: string[] }>> = {
-  stand: { cls: 'sploot__scarf', rows: toGlyphs(SCARF) },
-  sleep: { cls: 'sploot__zzz', rows: ['              z', '                z'] },
-  sniff: { cls: 'sploot__scent', rows: [' ', ' ', ' ', '               · ·'] },
+const OVERLAYS: Partial<Record<Pose, { cls: string; rows: string[] }[]>> = {
+  stand: [{ cls: 'sploot__scarf', rows: toGlyphs(SCARF) }],
+  sleep: [{ cls: 'sploot__zzz', rows: ['              z', '                z'] }],
+  sniff: [{ cls: 'sploot__scent', rows: [' ', ' ', ' ', '               · ·'] }],
+  stargaze: [
+    { cls: 'sploot__scarf', rows: toGlyphs(STARGAZE_SCARF) },
+    { cls: 'sploot__telescope', rows: toGlyphs(TELESCOPE) },
+  ],
 };
 
 /** Pad suited layers by one row for the dome; a space survives <pre>'s newline trimming. */
 const lift = (rows: string[]) => (helmet ? [' ', ...rows] : rows);
 const body = lift(toGlyphs(POSES[pose]));
-const overlay = OVERLAYS[pose];
+const overlays = OVERLAYS[pose] ?? [];
 const HELMET = [
   '        ╭──────╮',
   '        │      │',
@@ -53,6 +58,7 @@ const DESCRIBE: Record<Pose, string> = {
   droopy: 'Sploot the corgi, ears drooping',
   sleep: 'Sploot the corgi, asleep',
   sniff: 'Sploot the corgi, sniffing the ground',
+  stargaze: 'Sploot the corgi, looking up at the sky through a telescope',
   mini: 'Sploot the corgi',
 };
 const label = `${DESCRIBE[pose]}${helmet ? ', in a fishbowl space helmet' : ''}, drawn in block characters`;
@@ -65,7 +71,7 @@ const label = `${DESCRIBE[pose]}${helmet ? ', in a fishbowl space helmet' : ''},
   aria-hidden={decorative ? 'true' : undefined}
 >
   <pre class="sploot__layer sploot__body">{body.join('\n')}</pre>
-  {overlay && <pre class:list={['sploot__layer', overlay.cls]}>{lift(overlay.rows).join('\n')}</pre>}
+  {overlays.map((o) => <pre class:list={['sploot__layer', o.cls]}>{lift(o.rows).join('\n')}</pre>)}
   {helmet && <pre class="sploot__layer sploot__helmet">{HELMET.join('\n')}</pre>}
 </div>
 
@@ -116,6 +122,7 @@ const label = `${DESCRIBE[pose]}${helmet ? ', in a fishbowl space helmet' : ''},
     -webkit-text-stroke: 0;
   }
   .sploot__helmet,
+  .sploot__telescope,
   .sploot__zzz,
   .sploot__scent {
     color: var(--fg-secondary);
