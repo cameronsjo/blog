@@ -122,6 +122,50 @@ test('canonical theme cycle, reduced motion, touch links, 404 and favicon', asyn
   await context.close();
 });
 
+test('a post loads its own stylesheets and skips the full Recursive font', async ({ page }) => {
+  const failed = [];
+  const fonts = [];
+  page.on('response', (response) => {
+    if (response.status() >= 400) failed.push(response.url());
+    if (response.url().endsWith('.woff2')) fonts.push(response.url());
+  });
+  await page.goto('/blog/posts/weekend-log/');
+  await page.waitForLoadState('networkidle');
+  // A stale content cache links a code-block stylesheet that no longer exists.
+  expect(failed).toEqual([]);
+  // The table-of-contents label is the only Recursive text on a post.
+  expect(fonts.some((url) => url.includes('recursive-label'))).toBe(true);
+  expect(fonts.filter((url) => url.includes('recursive-variable'))).toEqual([]);
+});
+
+for (const theme of ['dark', 'light']) {
+  test(`${theme}: code blocks are readable and search follows the palette`, async ({ page }) => {
+    await page.addInitScript((mode) => localStorage.setItem('artificer.theme', mode), theme);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/blog/posts/weekend-log/');
+    const code = await new AxeBuilder({ page })
+      .include('.expressive-code').withRules(['color-contrast']).analyze();
+    expect(code.violations).toEqual([]);
+    expect(code.passes).not.toEqual([]);
+
+    await page.goto('/blog/search/');
+    const raised = await page.evaluate(() => {
+      const probe = document.createElement('div');
+      probe.style.background = 'var(--bg-raised)';
+      document.body.append(probe);
+      const color = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return color;
+    });
+    const input = page.getByRole('combobox');
+    await expect(input).toHaveCSS('background-color', raised);
+    await expect(page.locator('.search-panel')).toHaveCSS('border-top-width', '0px');
+    await input.fill('workflows');
+    await expect(page.getByRole('option').first()).toBeVisible();
+    await expectNoOverflow(page);
+  });
+}
+
 async function expectNoOverflow(page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 }
