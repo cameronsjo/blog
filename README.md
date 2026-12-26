@@ -5,11 +5,11 @@ Cameron Sjo's blog. Built with [Astro](https://astro.build), deployed to GitHub 
 ## Features
 
 - **View Transitions** + hover prefetch — SPA-style navigation, no full reloads
-- **Non-sticky header** with a fixed **reading-progress bar** — on posts, the gold → purple
-  top rule fills as you read the article
+- **Non-sticky header** with a fixed **reading-progress bar** — on posts, a
+  gold line across the top fills as you read the article
 - **Sploot** — Artificer's critter, a Pembroke corgi in burnished gold, drawn
   in block characters from pixel grids in `src/lib/sploot.ts`. Hover it.
-  - stands in a terminal-style panel on the index;
+  - stands above the title on the index;
   - ends every page in a fishbowl space helmet, adrift among dot-matrix planets;
   - trots down the table of contents, which becomes a sticky side rail on wide
     screens, to the section you're reading;
@@ -91,9 +91,8 @@ Store post images under `src/` (not `public/`) so `<Image>` optimizes them.
 | `src/assets/fonts/` | 3.4 KB JetBrains Mono subset: box drawing, block elements, geometric shapes (U+2500–25FF), missing from the package's font. Also a 7 KB Recursive cut for the table-of-contents label, and `og/`, the Noto Sans the share cards are drawn with |
 
 Styling follows the Artificer design system — dark-default with a paper light
-mode (toggle in the header, persisted to `localStorage`), mono headlines over a
-humanist-sans body, gold accent. Post titles are JetBrains Mono; body is iA
-Writer Quattro S.
+mode (switch in the footer, persisted to `localStorage`) and a gold accent.
+Titles and text are Bricolage Grotesque; dates, tags and code are JetBrains Mono.
 
 The `blog.` wordmark carries the Artificer `ultrathink` shimmer (brand-palette
 gradient, flowing). It honors `prefers-reduced-motion` — the flow stops, the
