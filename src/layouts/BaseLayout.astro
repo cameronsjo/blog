@@ -45,9 +45,8 @@ const CF_BEACON_TOKEN = '9db7302de886402680e0838d0f35f7db';
         Artificer system via the `artificer.theme` localStorage key. Same
         bootstrap as the root site: it ONLY sets the initial data-theme before
         first paint (default dark on a first visit, else the pinned mode, with
-        'auto' resolved against the OS). Binding the toggle (glyph,
-        aria-label, the dark → light → auto cycle, live OS tracking in auto)
-        is @cameronsjo/artificer/theme.js's job, loaded below.
+        'auto' resolved against the OS). Filling and binding the theme switch
+        in the footer, and following the OS live in auto, is @cameronsjo/artificer/theme.js's job, loaded below.
 
         A first visit WRITES 'dark' to the key: theme.js reads a missing key
         as 'auto', so without the write a light-OS visitor paints dark and
@@ -108,18 +107,18 @@ const CF_BEACON_TOKEN = '9db7302de886402680e0838d0f35f7db';
           if (value) e.newDocument.documentElement.setAttribute(attr, value);
         }
       });
-      // The swap also replaces <body>, so the toggle arrives unbound and
+      // The swap also replaces <body>, so the switch arrives empty and
       // theme.js's MutationObserver is still watching the old body. Rebind
-      // after every swap; bind() skips buttons it already bound.
+      // after every swap; bind() skips a switch it already filled.
       document.addEventListener('astro:page-load', () => {
         window.ArtificerTheme?.bind();
       });
     </script>
   </head>
   <body>
-    <ReadingProgress progress={progress} />
+    {progress && <ReadingProgress />}
     <div class="flex min-h-screen flex-col">
-      <div class="shell mx-auto flex w-full max-w-2xl flex-1 flex-col px-5">
+      <div class="mx-auto flex w-full max-w-2xl flex-1 flex-col px-5">
         <Header />
         <main class="flex-1 py-10">
           <slot />

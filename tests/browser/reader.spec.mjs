@@ -26,7 +26,7 @@ for (const theme of ['dark', 'light']) {
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(page.locator('.welcome .sploot__scarf')).toBeVisible();
       await expect(page.locator('.site-header')).toHaveCSS('position', 'static');
-      await expect(page.locator('.topline')).toHaveCSS('height', '2px');
+      await expect(page.locator('.topline')).toHaveCount(0);
       await expectNoOverflow(page);
       await expectChangedSurfacesAccessible(page);
 
@@ -40,7 +40,7 @@ for (const theme of ['dark', 'light']) {
       await expect(page.locator('html')).toHaveAttribute('data-season', 'winter');
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       expect(await page.evaluate(() => window.swapAttributes)).toContainEqual([theme, 'winter']);
-      await expect(page.locator('.topline')).toHaveCSS('height', '3px');
+      await expect(page.locator('.topline')).toHaveCSS('height', '2px');
       const links = page.locator('[data-toc-link]');
       expect(await links.count()).toBeGreaterThan(1);
       await expect(page.locator('[data-toc-link][aria-current="location"]')).toHaveCount(1);
@@ -89,22 +89,22 @@ for (const theme of ['dark', 'light']) {
       await expect(anchor).toHaveCSS('opacity', '1');
 
       await page.locator('.site-nav a', { hasText: 'About' }).click();
-      await expect(page.locator('.topline')).not.toHaveAttribute('data-progress');
+      await expect(page.locator('.topline')).toHaveCount(0);
       await expect(page.locator('html')).toHaveAttribute('data-season', 'winter');
       expect(errors).toEqual([]);
     });
   }
 }
 
-test('canonical theme cycle, reduced motion, touch links, 404 and favicon', async ({ browser, request }) => {
+test('theme switch, reduced motion, touch links, 404 and favicon', async ({ browser, request }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce', colorScheme: 'light' });
   const page = await context.newPage();
   await page.route('https://static.cloudflareinsights.com/**', (route) => route.abort());
   await page.goto('/blog/');
-  const toggle = page.locator('[data-theme-toggle]');
+  const themes = page.locator('.colophon [data-theme-switch]');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  for (const [stored, resolved] of [['light', 'light'], ['auto', 'light'], ['dark', 'dark']]) {
-    await toggle.click();
+  for (const [name, stored, resolved] of [['Light', 'light', 'light'], ['Auto', 'auto', 'light'], ['Dark', 'dark', 'dark']]) {
+    await themes.getByRole('button', { name }).click();
     await expect.poll(() => page.evaluate(() => localStorage.getItem('artificer.theme'))).toBe(stored);
     await expect(page.locator('html')).toHaveAttribute('data-theme', resolved);
   }
@@ -171,8 +171,14 @@ async function expectNoOverflow(page) {
 }
 
 async function expectChangedSurfacesAccessible(page) {
+  // Text fading in on load measures as low contrast, so finish that first.
+  await page.evaluate(() => {
+    for (const animation of document.querySelectorAll('.reveal').values().flatMap((el) => el.getAnimations())) {
+      animation.finish();
+    }
+  });
   const results = await new AxeBuilder({ page })
     .include('.site-header').include('.sploot').include('.space')
-    .include('.topline').include('.toc-rail').include('.heading-anchor').analyze();
+    .include('.colophon').include('main').analyze();
   expect(results.violations).toEqual([]);
 }

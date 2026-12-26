@@ -24,11 +24,11 @@ const { page } = Astro.props;
 ---
 
 <BaseLayout title="Archive" description={`Every post on ${SITE_TITLE}.`}>
-  <h1 class="hero reveal" style="--i: 0">Archive</h1>
+  <h1 class="page-title t-display reveal" style="--i: 0">Archive</h1>
   <ol class="entries reveal" style="--i: 1" role="list">
-    {page.data.map((post, i) => (
+    {page.data.map((post) => (
       <li>
-        <PostCard post={post} index={page.start + i} />
+        <PostCard post={post} />
       </li>
     ))}
   </ol>
@@ -67,8 +67,7 @@ const { page } = Astro.props;
     margin-top: var(--s-xl, 3rem);
     padding-top: var(--s-md, 1rem);
     border-top: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: var(--t-body-md-size);
   }
   .pager__link {
     color: var(--accent);

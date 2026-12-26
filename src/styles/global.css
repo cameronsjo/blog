@@ -65,12 +65,16 @@ body {
   min-height: 100vh;
 }
 
-/* Headlines: JetBrains Mono — the Artificer signature over the sans body. */
+/* Headings: the body face at medium weight, as in Artificer's own headline
+   styles. Page titles opt out, because .t-display sets them larger and lighter
+   and this file's unlayered rules would beat it. */
+:is(h1, h2, h3, h4):not(.t-display) {
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
 h1, h2, h3, h4 {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
   word-spacing: normal;
 }
 
@@ -124,8 +128,9 @@ code, pre, kbd {
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
 }
-.prose :where(h1, h2, h3, h4):not(:where([class~="not-prose"] *)) {
-  font-family: var(--font-mono);
+/* Typography's own heading weights (600 to 800) are heavier than Artificer's. */
+.prose :where(h2, h3, h4):not(:where([class~="not-prose"] *)) {
+  font-weight: 500;
 }
 /* Tailwind Typography wraps inline code in literal backticks — drop them. */
 .prose :where(code):not(:where([class~="not-prose"] *))::before,
@@ -155,37 +160,9 @@ code, pre, kbd {
   background-size: 100% 1px;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   frontend-design pass — editorial broadsheet meets terminal.
-   Artificer DNA kept (palette, fonts, dark+paper); craft pushed:
-   paper grain, brand top-rule, one page-load reveal, asymmetric index.
-   ═══════════════════════════════════════════════════════════════════════ */
-
-:root { --grain-opacity: 0.028; }
-:root[data-theme="light"] { --grain-opacity: 0.05; }
-
 /* ::selection (gold fill) now comes from artificer.css. */
 
-/* Paper grain — faint fractal-noise texture for atmosphere. Static; reads as
-   paper tooth in light mode, film grain in dark. Sits below content. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* The brand top-rule (gold → purple) lives in ReadingProgress.astro — it
-   doubles as the reading-progress bar on posts. */
-
-/* Content sits above the grain. */
-.shell {
-  position: relative;
-  z-index: 1;
-}
+/* The reading-progress line on posts lives in ReadingProgress.astro. */
 
 /* ── One orchestrated page-load reveal (staggered) ─────────────────────── */
 @keyframes reveal {
@@ -201,20 +178,11 @@ body::before {
   .reveal { animation: none !important; }
 }
 
-/* ── Page lede — the quiet mono h1 on search / archive / tags (the index
-   uses the Sploot welcome panel instead). Mono, medium weight, secondary ink,
-   comfortable measure. ──── */
-.hero {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  word-spacing: normal;
-  color: var(--fg-secondary);
-  max-width: 38ch;
-  margin: var(--s-sm) 0 var(--s-2xl);
-  text-wrap: balance;
+/* ── Page title: search, archive, tags, about, 404 and the posts. The size
+   and face are Artificer's .t-display; this is only the space around it. ── */
+.page-title {
+  margin: var(--s-sm) 0 var(--s-xl);
+  overflow-wrap: break-word;
 }
 
 /* ── Sploot notes — empty states and the 404: the critter in a pose, then
@@ -230,7 +198,7 @@ body::before {
   margin: 0;
 }
 
-/* ── Editorial index entries — asymmetric number/date rail | title/desc ── */
+/* ── Index entries: the date on the left, title and description beside it ── */
 .entries {
   border-bottom: 1px solid var(--border);
   list-style: none;
@@ -261,12 +229,6 @@ body::before {
   font-variant-numeric: tabular-nums;
   word-spacing: normal;
 }
-.entry__num {
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: var(--steel);
-  transition: color var(--dur-fast) var(--ease);
-}
 .entry__date {
   font-size: 12px;
   white-space: nowrap;
@@ -280,12 +242,7 @@ body::before {
 }
 .entry__title {
   margin: 0;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  word-spacing: normal;
+  font-size: clamp(1.25rem, 2.6vw, 1.5rem);
   color: var(--fg);
   transition: color var(--dur-fast) var(--ease);
 }
@@ -294,19 +251,8 @@ body::before {
   font-size: 0.95rem;
 }
 .entry:hover .entry__title,
-.entry:hover .entry__num,
-.entry:focus-visible .entry__title,
-.entry:focus-visible .entry__num {
+.entry:focus-visible .entry__title {
   color: var(--accent);
-}
-
-/* ── Dramatic post title ───────────────────────────────────────────────── */
-.post-title {
-  font-size: clamp(1.85rem, 5.5vw, 2.85rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  word-spacing: normal;
-  text-wrap: balance;
 }
 
 /* ── Heading anchor links (rehype-autolink-headings) ───────────────────── */
