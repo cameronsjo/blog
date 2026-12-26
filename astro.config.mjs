@@ -10,6 +10,7 @@ import tailwindcss from '@tailwindcss/vite';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import pagefind from 'astro-pagefind';
+import tokens from '@cameronsjo/artificer/tokens.json' with { type: 'json' };
 import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs';
 import { headingAnchorProperties } from './src/plugins/heading-anchor-properties.mjs';
 
@@ -61,6 +62,12 @@ export default defineConfig({
       // lockstep with the existing toggle.
       themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
       styleOverrides: {
+        // Expressive Code lifts syntax colors to a 5.5:1 contrast floor, but it
+        // needs a literal color to measure against. Given only `var(--…)` it
+        // fell back to Vitesse's own background, which left comments at 3.6:1 on
+        // ours. The hex is what it measures; the var is what paints.
+        codeBackground: ({ theme }) =>
+          `var(--bg-raised, ${tokens.color.surface.bgRaised[theme.type]})`,
         borderColor: 'var(--border)',
         borderRadius: 'var(--radius-md)',
         codeFontFamily: 'var(--font-mono)',

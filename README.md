@@ -34,7 +34,7 @@ Use Node 22.12 or newer (the Astro toolchain minimum).
 ```bash
 npm ci           # install the locked dependencies
 npm run dev      # http://localhost:4321/blog/
-npm run build    # static output to dist/
+npm run build    # static output to dist/ (--force: re-renders posts every time)
 npm run preview  # serve the built site
 npm run check    # type-check content + components
 npm test         # heading, reader-lifecycle and sprite regressions
@@ -51,9 +51,8 @@ npm run test:browser
 The browser suite covers dark/light layouts, client navigation, reading
 progress, TOC tracking, seasonal styling, keyboard/touch permalinks, reduced
 motion and the 404. Accessibility checks are scoped to the changed chrome,
-heading links and decorative art; unchanged code-block syntax colors are
-outside that assertion. The production build fetches its OG font, so browser
-checks need network access for that build step. Playwright uses one worker
+heading links, decorative art and code-block contrast. The build itself makes no
+network calls: the share-card font is bundled. Playwright uses one worker
 for the shared preview port. Pull requests run the Chromium suite in CI;
 main/manual builds and deployment depend on that job passing.
 
@@ -89,7 +88,7 @@ Store post images under `src/` (not `public/`) so `<Image>` optimizes them.
 | `src/lib/sploot.ts` | Sploot's poses as pixel grids, and the grid → block-glyph converter |
 | `src/plugins/` | `remark-reading-time` (frontmatter `minutesRead`) |
 | `src/styles/global.css` | Tailwind v4 + [Artificer](https://github.com/cameronsjo) design tokens |
-| `src/assets/fonts/` | 3.4 KB JetBrains Mono subset: box drawing, block elements, geometric shapes (U+2500–25FF), missing from the package's font |
+| `src/assets/fonts/` | 3.4 KB JetBrains Mono subset: box drawing, block elements, geometric shapes (U+2500–25FF), missing from the package's font. Also a 7 KB Recursive cut for the table-of-contents label, and `og/`, the Noto Sans the share cards are drawn with |
 
 Styling follows the Artificer design system — dark-default with a paper light
 mode (toggle in the header, persisted to `localStorage`), mono headlines over a

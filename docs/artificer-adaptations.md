@@ -4,6 +4,27 @@ How this project bends the Artificer design system, and why. Each surviving
 entry mirrors a feedback issue filed upstream — a divergence not worth filing
 is not worth keeping.
 
+## 2026-12-26 · Offline build, lighter posts, search palette
+
+- **Share-card font.** `src/pages/og/` used `astro-og-canvas`'s default, which
+  downloads Noto Sans on every build. The same Latin Regular cut is now in
+  `src/assets/fonts/og/` (OFL), so the cards keep their look.
+- **Recursive on posts.** The `.eyebrow` label "On this page" was the only text
+  on a post set in Recursive, and it cost a 105 KB download. `.toc__label` now
+  names a 7 KB cut first and the full font second.
+- **Search box.** The page set `--pagefind-ui-*` variables, but the component UI
+  reads `--pf-*`, so the box rendered in Pagefind's white default. Its wrapper
+  was also named `.search`, which is an Artificer input primitive, so a second
+  border showed. The variables are now the right ones and the wrapper is
+  `.search-panel`.
+- **Code contrast.** Expressive Code enforces 5.5:1 only against a literal
+  background color. It now gets one from the package's `tokens.json`.
+- **`astro build --force`.** Rendered posts link the code-block stylesheet by
+  hash, and Astro caches them without noticing a change to integration options.
+  The deploy action restores that cache, so a change here would have shipped
+  posts pointing at a missing stylesheet. Rendering every post again costs about
+  a second.
+
 ## 2026-10-12 · 0.22.1 → 0.27.0, canonical theme toggle, `.eyebrow`
 
 **Ledger walk.** The only breaking event in range is 0.24.0's removal of the
