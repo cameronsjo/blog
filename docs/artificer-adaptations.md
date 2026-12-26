@@ -4,6 +4,18 @@ How this project bends the Artificer design system, and why. Each surviving
 entry mirrors a feedback issue filed upstream — a divergence not worth filing
 is not worth keeping.
 
+## 2026-12-26 · Sploot stargazing at the page foot
+
+**Space scene.** The footer band now shows Sploot stargazing instead of adrift
+in a fishbowl helmet: a new `stargaze` pose in `src/lib/sploot.ts` (the
+`stand` loaf with the head raised), a `TELESCOPE` text layer in
+`--fg-secondary` with its eyepiece at Sploot's eye and the tube aimed up and to
+the right, and a winter `STARGAZE_SCARF` sized for the raised neck. Sploot and
+the tripod stand on the top cap of a seeded dot-matrix moon (`--fg-disabled`,
+like the planets), so the −7° drift tilt is gone. The planets, stars, sparkles,
+`aria-hidden` and the one-shot hover hop are unchanged. The helmet stays
+available as `<Sploot helmet />`; nothing uses it now.
+
 ## 2026-10-12 · 0.22.1 → 0.27.0, canonical theme toggle, `.eyebrow`
 
 **Ledger walk.** The only breaking event in range is 0.24.0's removal of the

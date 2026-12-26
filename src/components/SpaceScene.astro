@@ -1,13 +1,13 @@
 ---
-// The page foot: Sploot the corgi in a fishbowl space helmet, adrift among
-// dot-matrix planets. Every mark is a character:
+// The page foot: Sploot the corgi stargazing from the top of a little
+// dot-matrix moon, eye to a telescope aimed up at the sky, among dot-matrix
+// planets. Every mark is a character:
 // planets are grids of · • ● (ramped by a light from the top-left), stars are
 // scattered · . •, sparkles are gold +. Generated here at build time from a
 // fixed seed, so every page (and every build) draws the same sky.
 //
-// Static on purpose (Artificer: no looping decoration) — the drift is a fixed
-// tilt, not motion. Hover the sky and Sploot hops, same one-shot state change
-// as everywhere else it appears.
+// Static on purpose (Artificer: no looping decoration). Hover the sky and
+// Sploot hops, same one-shot state change as everywhere else it appears.
 import Sploot from './Sploot.astro';
 
 /** Create a mulberry32 sampler so every build draws the same decorative sky. */
@@ -61,6 +61,13 @@ function sphere(r: number, { seed, shadow, craters = 0.06 }: SphereOptions) {
 const PLANET = sphere(9, { seed: 7 });
 const PEBBLE = sphere(2, { seed: 11, craters: 0 });
 const MOON = sphere(5, { seed: 3, shadow: [0.55, -0.25, 1], craters: 0 });
+// The ground Sploot stands on: three rows from the top of a big sphere, so it
+// reads as the gentle curve of a small moon's surface. Skipping the first two
+// rows keeps the top wide enough for both the back paws and the tripod. The
+// shared left margin is trimmed so the cap centers under Sploot.
+const groundRows = sphere(30, { seed: 19, craters: 0.04 }).split('\n').slice(2, 5);
+const groundIndent = Math.min(...groundRows.map((row) => row.length - row.trimStart().length));
+const GROUND = groundRows.map((row) => row.slice(groundIndent)).join('\n');
 
 // Stars: seeded % positions, kept out of the box Sploot floats in.
 const starRand = rng(29);
@@ -92,7 +99,8 @@ while (stars.length < 44) {
   <span class="space__dots space__pebble" data-art={PEBBLE}></span>
   <span class="space__dots space__planet" data-art={PLANET}></span>
   <div class="space__sploot">
-    <Sploot helmet />
+    <Sploot pose="stargaze" />
+    <span class="space__dots space__ground" data-art={GROUND}></span>
     <span class="space__spark space__spark--1">+</span>
     <span class="space__spark space__spark--2">+</span>
     <span class="space__spark space__spark--3">+</span>
@@ -149,12 +157,18 @@ while (stars.length < 44) {
     bottom: 5.5rem;
   }
 
-  /* A fixed few degrees off level reads as adrift in zero-g without moving. */
   .space__sploot {
     position: absolute;
     left: 50%;
-    top: 48%;
-    transform: translate(-50%, -50%) rotate(-7deg);
+    top: 44%;
+    transform: translate(-50%, -50%);
+  }
+  /* The moon's top cap, centered under Sploot and the tripod, its rim tucked
+     just under the paws. */
+  .space__ground {
+    left: 50%;
+    top: calc(100% - 0.25rem);
+    transform: translateX(-50%);
   }
   .space__spark {
     position: absolute;
@@ -172,9 +186,10 @@ while (stars.length < 44) {
     top: 12%;
     font-size: var(--t-label-sm-size);
   }
+  /* Up over Sploot's back, out of the way of the ground. */
   .space__spark--3 {
-    right: 0;
-    bottom: -1.5em;
+    left: 12%;
+    top: 4%;
   }
 
   @media (max-width: 480px) {

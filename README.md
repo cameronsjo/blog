@@ -10,7 +10,7 @@ Cameron Sjo's blog. Built with [Astro](https://astro.build), deployed to GitHub 
 - **Sploot** — Artificer's critter, a Pembroke corgi in burnished gold, drawn
   in block characters from pixel grids in `src/lib/sploot.ts`. Hover it.
   - stands in a terminal-style panel on the index;
-  - ends every page in a fishbowl space helmet, adrift among dot-matrix planets;
+  - ends every page stargazing through a telescope from a little dot-matrix moon;
   - trots down the table of contents, which becomes a sticky side rail on wide
     screens, to the section you're reading;
   - sleeps on empty pages and sniffs around the 404;
