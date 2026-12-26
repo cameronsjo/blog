@@ -107,6 +107,22 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 </script>
 
 <style>
+  /* The label is the only text on a post set in Recursive, and it pulled in the
+     whole 105 KB variable font. This 7 KB cut has the letters A-Z and a-z at the
+     label's weight. Anything it lacks falls through to the full font.
+     Regenerate from node_modules/@cameronsjo/artificer/src/assets/fonts:
+       fonttools varLib.instancer recursive-variable.woff2 wght=500 slnt=0 -o r.ttf
+       pyftsubset r.ttf --unicodes='U+20,U+41-5A,U+61-7A' --flavor=woff2 \
+         --layout-features=kern --output-file=src/assets/fonts/recursive-label.woff2
+     License: src/assets/fonts/recursive-label-OFL.txt */
+  @font-face {
+    font-family: 'Recursive Label';
+    src: url('../assets/fonts/recursive-label.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+20, U+41-5A, U+61-7A;
+  }
   .toc {
     position: relative;
     margin-bottom: var(--s-xl);
@@ -114,6 +130,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     border-block: 1px solid var(--border);
   }
   .toc__label {
+    font-family: 'Recursive Label', var(--font-interface);
     margin: 0 0 var(--s-sm);
   }
   .toc__list {
