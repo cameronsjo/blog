@@ -33,11 +33,11 @@ const count = posts.length;
   title={`#${tag}`}
   description={`${count} post${count === 1 ? '' : 's'} tagged ${tag}.`}
 >
-  <p class="reveal" style="--i: 0; color: var(--fg-secondary)">
+  <p style="color: var(--fg-secondary)">
     <a href={withBase('tags/')} style="color: var(--accent)">Tags</a> /
   </p>
-  <h1 class="hero reveal" style="--i: 1">#{tag}</h1>
-  <ol class="entries reveal" style="--i: 2" role="list">
+  <h1 class="hero">#{tag}</h1>
+  <ol class="entries" role="list">
     {posts.map((post, i) => (
       <li>
         <PostCard post={post} index={i} />

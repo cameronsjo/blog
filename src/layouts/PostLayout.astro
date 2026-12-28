@@ -42,7 +42,7 @@ const {
   progress
 >
   <article class="prose relative max-w-none" data-pagefind-body data-progress-target>
-    <header class="not-prose reveal mb-10" style="--i: 0">
+    <header class="not-prose mb-10">
       <h1 class="post-title mb-3 font-bold" style="color: var(--fg)">{title}</h1>
       <p class="text-sm" style="color: var(--fg-secondary)">
         <FormattedDate date={pubDate} />
@@ -69,8 +69,7 @@ const {
     {
       heroImage && (
         <Image
-          class="reveal mb-8 w-full rounded"
-          style="--i: 1"
+          class="mb-8 w-full rounded"
           src={heroImage}
           alt={`Hero image for ${title}`}
           widths={[480, 800, 1200]}
@@ -79,7 +78,7 @@ const {
       )
     }
     <TableOfContents headings={headings} />
-    <div class="reveal" style="--i: 2">
+    <div>
       <slot />
     </div>
   </article>
