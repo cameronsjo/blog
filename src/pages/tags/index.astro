@@ -68,6 +68,11 @@ const tags = [...counts.entries()].sort(
     color: var(--accent);
     border-color: var(--accent);
   }
+  /* A long tag with no spaces wraps instead of pushing its count out. */
+  .tag-cloud__name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   .tag-cloud__count {
     font-family: var(--font-mono);
     font-size: var(--t-label-sm-size);
