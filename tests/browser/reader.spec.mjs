@@ -122,6 +122,37 @@ test('theme switch, reduced motion, touch links, 404 and favicon', async ({ brow
   await context.close();
 });
 
+test('pages show at once: nothing fades in on load or between pages', async ({ page }) => {
+  await page.route('https://static.cloudflareinsights.com/**', (route) => route.abort());
+  await page.addInitScript(() => {
+    window.started = [];
+    // The footer greeting moves on purpose; the page content does not.
+    document.addEventListener('animationstart', (e) => {
+      if (e.target.closest('main')) window.started.push(e.animationName);
+    }, true);
+  });
+  await page.goto('/blog/');
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.started)).toEqual([]);
+  // The router swaps pages in place: sample view-transition animations as it does.
+  await page.evaluate(() => {
+    window.fades = [];
+    document.addEventListener('astro:after-swap', () => {
+      const until = performance.now() + 400;
+      (function look() {
+        for (const a of document.getAnimations()) {
+          if (a.effect?.pseudoElement?.startsWith('::view-transition') && a.effect.getComputedTiming().duration > 0) window.fades.push(a.animationName);
+        }
+        if (performance.now() < until) requestAnimationFrame(look);
+      })();
+    });
+  });
+  await page.locator('.entries a.entry').first().click();
+  await expect(page.locator('article h1')).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.fades)).toEqual([]);
+});
+
 test('a post loads its own stylesheets and skips the full Recursive font', async ({ page }) => {
   const failed = [];
   const fonts = [];
@@ -171,12 +202,6 @@ async function expectNoOverflow(page) {
 }
 
 async function expectChangedSurfacesAccessible(page) {
-  // Text fading in on load measures as low contrast, so finish that first.
-  await page.evaluate(() => {
-    for (const animation of document.querySelectorAll('.reveal').values().flatMap((el) => el.getAnimations())) {
-      animation.finish();
-    }
-  });
   const results = await new AxeBuilder({ page })
     .include('.site-header').include('.sploot').include('.space')
     .include('.colophon').include('main').analyze();

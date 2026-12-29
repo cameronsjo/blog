@@ -18,21 +18,21 @@ const hasMore = allPosts.length > LATEST;
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
   {/* The page title, with Sploot above it. */}
-  <div class="welcome sploot-host reveal" style="--i: 0">
+  <div class="welcome sploot-host">
     <Sploot />
     <h1 class="welcome__title t-display">{SITE_DESCRIPTION}</h1>
   </div>
   {
     posts.length > 0 ? (
       <ol class="entries" role="list">
-        {posts.map((post, i) => (
-          <li class="reveal" style={`--i: ${i + 1}`}>
+        {posts.map((post) => (
+          <li>
             <PostCard post={post} />
           </li>
         ))}
       </ol>
     ) : (
-      <div class="sploot-note sploot-host reveal" style="--i: 1">
+      <div class="sploot-note sploot-host">
         <Sploot pose="sleep" />
         <p>No posts yet.</p>
       </div>
@@ -40,7 +40,7 @@ const hasMore = allPosts.length > LATEST;
   }
   {
     posts.length > 0 && (
-      <nav class="browse reveal" style={`--i: ${posts.length + 1}`} aria-label="Browse">
+      <nav class="browse" aria-label="Browse">
         {hasMore && (
           <a href={withBase('archive/')}>Archive →</a>
         )}

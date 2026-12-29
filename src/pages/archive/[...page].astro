@@ -24,8 +24,8 @@ const { page } = Astro.props;
 ---
 
 <BaseLayout title="Archive" description={`Every post on ${SITE_TITLE}.`}>
-  <h1 class="page-title t-display reveal" style="--i: 0">Archive</h1>
-  <ol class="entries reveal" style="--i: 1" role="list">
+  <h1 class="page-title t-display">Archive</h1>
+  <ol class="entries" role="list">
     {page.data.map((post) => (
       <li>
         <PostCard post={post} />
@@ -35,7 +35,7 @@ const { page } = Astro.props;
 
   {
     (page.url.prev || page.url.next) && (
-      <nav class="pager reveal" style="--i: 2" aria-label="Pagination">
+      <nav class="pager" aria-label="Pagination">
         {page.url.prev ? (
           <a class="pager__link" href={page.url.prev} rel="prev">
             ← Newer

@@ -68,7 +68,7 @@ its double-padding `.container` wrapper.
 
 **Adoption map (advisory, not applied).** `editorial.css` ships the packaged
 form of `src/styles/global.css`'s editorial layer (`.entries`, `.entry`,
-`.masthead`, `.editorial-hero`, `.reveal`, `.prose`). Class names differ
+`.masthead`, `.editorial-hero`, `.prose`). Class names differ
 (`.entry__desc` vs `.entry__excerpt`, `.entry__rail` vs `.entry__meta`), so
 adopting it is a markup change across `PostCard.astro` and `index.astro`.
 `texture.css` `.tex-grain` covers the hand-rolled `body::before` grain.

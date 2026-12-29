@@ -7,14 +7,14 @@ import { withBase } from '../utils';
 ---
 
 <BaseLayout title="Page not found" description="No page at this address.">
-  <div class="sploot-note sploot-host reveal" style="--i: 0">
+  <div class="sploot-note sploot-host">
     <Sploot pose="sniff" />
   </div>
-  <h1 class="page-title t-display reveal" style="--i: 1">Page not found</h1>
-  <p class="lost reveal" style="--i: 2">
+  <h1 class="page-title t-display">Page not found</h1>
+  <p class="lost">
     No page lives at this address. It may have moved, or the link may have a typo.
   </p>
-  <nav class="lost__ways reveal" style="--i: 3" aria-label="Find a page">
+  <nav class="lost__ways" aria-label="Find a page">
     <a href={withBase('search/')}>Search the blog →</a>
     <a href={withBase('')}>Latest posts →</a>
   </nav>

@@ -164,20 +164,6 @@ code, pre, kbd {
 
 /* The reading-progress line on posts lives in ReadingProgress.astro. */
 
-/* ── One orchestrated page-load reveal (staggered) ─────────────────────── */
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
-}
-.reveal {
-  animation: reveal 600ms var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 80ms);
-}
-/* Reduced-motion: no motion AND no delayed-invisibility — render as-is. */
-@media (prefers-reduced-motion: reduce) {
-  .reveal { animation: none !important; }
-}
-
 /* ── Page title: search, archive, tags, about, 404 and the posts. The size
    and face are Artificer's .t-display; this is only the space around it. ── */
 .page-title {

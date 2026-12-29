@@ -20,10 +20,10 @@ const tags = [...counts.entries()].sort(
 ---
 
 <BaseLayout title="Tags" description={`Browse posts on ${SITE_TITLE} by tag.`}>
-  <h1 class="page-title t-display reveal" style="--i: 0">Tags</h1>
+  <h1 class="page-title t-display">Tags</h1>
   {
     tags.length > 0 ? (
-      <ul class="tag-cloud reveal" style="--i: 1" role="list">
+      <ul class="tag-cloud" role="list">
         {tags.map(([tag, count]) => (
           <li>
             <a class="tag-cloud__link" href={withBase(`tags/${encodeURIComponent(tag)}/`)}>
@@ -34,7 +34,7 @@ const tags = [...counts.entries()].sort(
         ))}
       </ul>
     ) : (
-      <div class="sploot-note sploot-host reveal" style="--i: 1">
+      <div class="sploot-note sploot-host">
         <Sploot pose="sleep" />
         <p>No tags yet.</p>
       </div>
