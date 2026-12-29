@@ -158,7 +158,7 @@ code, pre, kbd {
 /* ═══════════════════════════════════════════════════════════════════════
    frontend-design pass — editorial broadsheet meets terminal.
    Artificer DNA kept (palette, fonts, dark+paper); craft pushed:
-   paper grain, brand top-rule, one page-load reveal, asymmetric index.
+   paper grain, brand top-rule, asymmetric index.
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root { --grain-opacity: 0.028; }
@@ -185,20 +185,6 @@ body::before {
 .shell {
   position: relative;
   z-index: 1;
-}
-
-/* ── One orchestrated page-load reveal (staggered) ─────────────────────── */
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
-}
-.reveal {
-  animation: reveal 600ms var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 80ms);
-}
-/* Reduced-motion: no motion AND no delayed-invisibility — render as-is. */
-@media (prefers-reduced-motion: reduce) {
-  .reveal { animation: none !important; }
 }
 
 /* ── Page lede — the quiet mono h1 on search / archive / tags (the index
