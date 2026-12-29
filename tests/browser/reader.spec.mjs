@@ -202,8 +202,6 @@ async function expectNoOverflow(page) {
 }
 
 async function expectChangedSurfacesAccessible(page) {
-  const results = await new AxeBuilder({ page })
-    .include('.site-header').include('.sploot').include('.space')
-    .include('.colophon').include('main').analyze();
+  const results = await new AxeBuilder({ page }).include('body').analyze();
   expect(results.violations).toEqual([]);
 }
