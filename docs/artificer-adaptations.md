@@ -4,6 +4,22 @@ How this project bends the Artificer design system, and why. Each surviving
 entry mirrors a feedback issue filed upstream — a divergence not worth filing
 is not worth keeping.
 
+## 2026-12-26 · Artificer 2.0
+
+Needs the 2.0 release: `[data-theme-switch]` does nothing before it.
+
+- **Titles.** Page and post titles are `.t-display`. Other headings are the body
+  face at 500. Our rules are unlayered and beat Artificer's, so the heading rule
+  skips `.t-display`.
+- **Theme switch.** Three words at the end of the footer, not a button in the
+  header. They use the footer's face: Artificer's default for them is Recursive,
+  which would bring back the 105 KB font that posts no longer load.
+- **Top line.** Posts keep a gold reading-progress line. Other pages lose the
+  gold and purple rule, which showed nothing. The paper grain is gone too.
+- **Boxes.** The welcome panel, the post numbers and the tag boxes are gone.
+  Tags are rows with a line under each.
+- **Kept.** Sploot in space at the foot of every page.
+
 ## 2026-12-26 · Offline build, lighter posts, search palette
 
 - **Share-card font.** `src/pages/og/` used `astro-og-canvas`'s default, which

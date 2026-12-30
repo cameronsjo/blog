@@ -5,18 +5,15 @@ import { withBase } from '../utils';
 
 interface Props {
   post: CollectionEntry<'blog'>;
-  index: number;
 }
 
-const { post, index } = Astro.props;
+const { post } = Astro.props;
 const href = withBase(`posts/${post.id}/`);
-const num = String(index + 1).padStart(2, '0');
 const tags = post.data.tags;
 ---
 
 <a class="entry" href={href}>
   <span class="entry__rail">
-    <span class="entry__num">{num}</span>
     <span class="entry__date"><FormattedDate date={post.data.pubDate} /></span>
   </span>
   <span class="entry__main">
